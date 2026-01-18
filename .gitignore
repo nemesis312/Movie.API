@@ -1,0 +1,24 @@
+# IDE
+.idea/
+
+# Claude
+.claude/
+
+# Markdown files (except README)
+*.md
+!README.md
+
+# .NET build artifacts
+bin/
+obj/
+
+# macOS
+.DS_Store
+
+# User-specific files
+*.user
+
+# Secrets - DO NOT COMMIT
+**/appsettings.Development.json
+**/appsettings.Local.json
+*.Development.json
