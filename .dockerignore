@@ -1,0 +1,13 @@
+**/.dockerignore
+**/.git
+**/.gitignore
+**/.vs
+**/.vscode
+**/.idea
+**/bin
+**/obj
+**/Dockerfile*
+**/docker-compose*
+**/*.user
+**/*.DotSettings
+**/node_modules

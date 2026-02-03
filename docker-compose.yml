@@ -1,0 +1,16 @@
+services:
+  movie-api:
+    build:
+      context: .
+      dockerfile: Movie.API/Dockerfile
+    container_name: movie-api
+    ports:
+      - "5294:9001"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    networks:
+      - kong-net
+
+networks:
+  kong-net:
+    external: true

@@ -1,3 +1,4 @@
+using BoricuaCoder.API.CoreSetup.Extensions;
 using Movie.API.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -7,6 +8,7 @@ builder.AddServiceDefaults();
 // Add services to the container.
 builder.Services.AddMemoryCache();
 builder.Services.AddControllers();
+builder.Services.AddCoreSetup(builder.Configuration);
 
 builder.Services.AddHttpClient<IOmdbService, OmdbService>(client =>
 {
@@ -19,13 +21,9 @@ builder.Services.AddSwaggerGen();
 var app = builder.Build();
 
 app.MapDefaultEndpoints();
+app.UseCoreSetup();
 
 // Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI();
-}
 
 app.UseHttpsRedirection();
 
